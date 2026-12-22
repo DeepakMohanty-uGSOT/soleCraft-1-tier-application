@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLES &amp; CRAFT — Modern Footwear &amp; Craftsmanship</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for subtle editorial contrast -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        paper: '#F8F7F4',
+                        ink: '#1A1A1A',
+                        muted: '#6B6B6B',
+                        line: '#E5E4DF',
+                        earth: '#4A4E4D',
+                        sand: '#EFECE6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8F7F4;
+            color: #1A1A1A;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Subtle image zoom on product cards */
+        .product-card:hover .product-img {
+            transform: scale(1.04);
+        }
+        .product-img {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* Hide scrollbars cleanly for horizontal filter strip on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-ink bg-paper">
+
+    <!-- 1. STICKY TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Wordmark -->
+            <a href="#top" class="flex items-center gap-2 shrink-0">
+                <span class="text-lg sm:text-xl font-semibold tracking-[0.18em] text-ink">SOLES &amp; CRAFT</span>
+            </a>
+
+            <!-- Minimal Section Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.14em] font-medium text-muted">
+                <a href="#collection" class="hover:text-ink transition">Shop</a>
+                <a href="#craftsmanship" class="hover:text-ink transition">Craftsmanship</a>
+                <a href="#footer" class="hover:text-ink transition">Contact</a>
+            </nav>
+
+            <!-- Right Actions: Cart Button -->
+            <div class="flex items-center gap-4">
+                <button id="openCartBtn" aria-label="Open shopping cart" class="relative inline-flex items-center gap-2 px-3 py-2 rounded-full border border-line bg-paper hover:bg-sand transition text-xs font-medium tracking-wide">
+                    <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Cart</span>
+                    <span id="cartBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-ink text-white text-[10px] font-semibold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 2. FULL-BLEED EDITORIAL HERO SECTION -->
+        <section class="relative w-full min-h-[calc(100svh-4rem)] flex items-center bg-[#1A1A1A] overflow-hidden border-b border-line">
+            <!-- Full-Bleed Background Shoe Photograph -->
+            <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=85"
+                alt="Dramatic close-up photograph of a signature red athletic running shoe"
+                onerror="handleImgError(this, 'SOLES & CRAFT Footwear')"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+            >
+            <!-- Subtle Dark Gradient Overlay for Legible Crisp White Typography -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/25"></div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+                <div class="max-w-xl">
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-stone-200 font-semibold mb-4">
+                        Autumn / Winter Collection
+                    </p>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-medium leading-[1.08] mb-5">
+                        Iconic Footwear, Built to Last.
+                    </h1>
+                    <p class="text-sm sm:text-base text-stone-200 leading-relaxed mb-8 max-w-md">
+                        Curated silhouettes from the world's most trusted shoemakers—crafted with full-grain leather, responsive cushioning, and standard Indian sizing (IND 6–11).
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#collection" class="inline-flex items-center gap-2 bg-white text-ink hover:bg-stone-200 px-7 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold transition rounded-sm">
+                            Shop Collection
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#craftsmanship" class="inline-flex items-center text-white border-b border-white/60 hover:border-white pb-1 text-xs uppercase tracking-[0.16em] font-medium transition">
+                            Our Craftsmanship
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. COLLECTION, FILTER BAR & SORT -->
+        <section id="collection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium mb-2">The Catalogue</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-ink font-medium">All Footwear</h2>
+                </div>
+                <p id="productCount" class="text-xs text-muted uppercase tracking-[0.14em]">Showing 12 styles</p>
+            </div>
+
+            <!-- Interactive Filter & Sort Bar -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-10 border-b border-line">
+                <!-- Category Pills -->
+                <div id="filterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Sort Dropdown -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <label for="sortSelect" class="text-xs uppercase tracking-[0.12em] text-muted font-medium">Sort:</label>
+                    <select id="sortSelect" class="bg-white border border-line rounded-md px-3.5 py-2 text-xs font-medium text-ink focus:outline-none focus:border-ink cursor-pointer">
+                        <option value="featured">Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 4. RESPONSIVE PRODUCT GRID (12 Shoes) -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- 6. CRAFTSMANSHIP & MATERIALS SPLIT SECTION -->
+        <section id="craftsmanship" class="bg-white border-y border-line">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2">
+                <!-- Editorial Image -->
+                <div class="relative min-h-[360px] lg:min-h-[540px] overflow-hidden bg-sand">
+                    <img
+                        src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1200&q=85"
+                        alt="Close-up of handcrafted full-grain leather oxford dress shoes"
+                        onerror="handleImgError(this, 'Leather Craftsmanship')"
+                        class="w-full h-full object-cover object-center"
+                    >
+                </div>
+
+                <!-- Text & Key Pillars -->
+                <div class="px-6 sm:px-12 lg:px-16 py-16 lg:py-20 flex flex-col justify-center">
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-muted font-medium mb-3">Craftsmanship &amp; Materials</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-ink font-medium leading-tight mb-5">
+                        Honest materials, built to age gracefully.
+                    </h2>
+                    <p class="text-sm sm:text-base text-muted leading-relaxed mb-10 max-w-lg">
+                        Every pair is cut, stitched, and finished to exacting standards. We prioritize authentic materials so your shoes mold to your stride and hold up season after season.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-8 border-t border-line pt-8">
+                        <div>
+                            <h3 class="text-xs uppercase tracking-[0.15em] font-semibold text-ink mb-2">Full-Grain Leather</h3>
+                            <p class="text-xs text-muted leading-relaxed">LWG-certified hides that soften with wear and develop a rich, natural patina.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xs uppercase tracking-[0.15em] font-semibold text-ink mb-2">Vulcanized Rubber Soles</h3>
+                            <p class="text-xs text-muted leading-relaxed">Heat-bonded outsoles offering superior grip, flexibility, and lasting abrasion resistance.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xs uppercase tracking-[0.15em] font-semibold text-ink mb-2">Goodyear Welting</h3>
+                            <p class="text-xs text-muted leading-relaxed">Resoleable stitched construction designed for decades of formal and casual wear.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xs uppercase tracking-[0.15em] font-semibold text-ink mb-2">Free Shipping Over ₹10,000</h3>
+                            <p class="text-xs text-muted leading-relaxed">Complimentary delivery on orders above ₹10,000 and easy 30-day Indian size exchanges.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. CLEAN MULTI-COLUMN FOOTER -->
+    <footer id="footer" class="bg-[#1A1A1A] text-stone-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-stone-800">
+                <!-- Column 1: Brand -->
+                <div>
+                    <h3 class="text-white text-lg font-semibold tracking-[0.18em] mb-4">SOLES &amp; CRAFT</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed max-w-xs">
+                        Thoughtfully designed footwear for modern wardrobes. Flagship studio at Indiranagar 100 Feet Road, Bengaluru.
+                    </p>
+                </div>
+
+                <!-- Column 2: Shop Links -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-white font-semibold mb-4">Shop</h4>
+                    <ul class="space-y-2.5 text-xs text-stone-400">
+                        <li><a href="#collection" onclick="setCategory('Sneakers')" class="hover:text-white transition">Sneakers</a></li>
+                        <li><a href="#collection" onclick="setCategory('Running')" class="hover:text-white transition">Running &amp; Athletic</a></li>
+                        <li><a href="#collection" onclick="setCategory('Boots')" class="hover:text-white transition">Leather Boots</a></li>
+                        <li><a href="#collection" onclick="setCategory('Formal')" class="hover:text-white transition">Formal Dress Shoes</a></li>
+                        <li><a href="#collection" onclick="setCategory('Loafers')" class="hover:text-white transition">Loafers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Customer Care -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-white font-semibold mb-4">Customer Care</h4>
+                    <ul class="space-y-2.5 text-xs text-stone-400">
+                        <li><a href="#craftsmanship" class="hover:text-white transition">Materials &amp; Care Guide</a></li>
+                        <li><a href="#collection" class="hover:text-white transition">Size &amp; Fit Chart (IND)</a></li>
+                        <li><a href="#collection" class="hover:text-white transition">Shipping &amp; 30-Day Returns</a></li>
+                        <li><span class="text-stone-500">support@solesandcraft.in</span></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-white font-semibold mb-4">Stay in the Loop</h4>
+                    <p class="text-xs text-stone-400 mb-4">Receive early access to seasonal releases and private archive sales.</p>
+                    <form id="newsletterForm" class="flex">
+                        <input
+                            type="email"
+                            required
+                            placeholder="Enter your email"
+                            class="w-full px-3.5 py-2.5 text-xs bg-stone-900 border border-stone-700 text-white placeholder-stone-500 focus:outline-none focus:border-stone-400"
+                        >
+                        <button type="submit" class="px-4 py-2.5 bg-white text-ink text-xs font-semibold uppercase tracking-wider hover:bg-stone-200 transition shrink-0">
+                            Join
+                        </button>
+                    </form>
+                    <p id="newsletterMsg" class="hidden text-[11px] text-emerald-400 mt-2">Thank you for subscribing.</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-500">
+                <p>&copy; 2026 SOLES &amp; CRAFT Footwear Pvt. Ltd. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <span>Privacy Policy</span>
+                    <span>Terms of Service</span>
+                    <span>Bengaluru, IN</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 5. SLIDE-OVER SHOPPING CART DRAWER -->
+    <div id="cartOverlay" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <aside id="cartDrawer" aria-label="Shopping cart" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 border-b border-line flex items-center justify-between">
+            <div>
+                <h2 class="text-base font-semibold tracking-[0.12em] uppercase text-ink">Your Bag</h2>
+                <p id="drawerItemCount" class="text-xs text-muted mt-0.5">0 items</p>
+            </div>
+            <button id="closeCartBtn" aria-label="Close shopping cart" class="p-2 text-muted hover:text-ink transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Drawer Body: Cart Items -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+            <!-- Populated via JS -->
+        </div>
+
+        <!-- Drawer Footer: Totals & Checkout -->
+        <div id="cartFooter" class="px-6 py-5 border-t border-line bg-paper">
+            <div class="space-y-2 text-xs mb-4">
+                <div class="flex justify-between text-muted">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal" class="font-medium text-ink">₹0</span>
+                </div>
+                <div class="flex justify-between text-muted">
+                    <span>Shipping</span>
+                    <span id="cartShipping" class="font-medium text-ink">Free</span>
+                </div>
+                <div class="flex justify-between text-sm font-semibold text-ink pt-2 border-t border-line">
+                    <span>Total (incl. GST)</span>
+                    <span id="cartTotal">₹0</span>
+                </div>
+            </div>
+
+            <button id="checkoutBtn" class="w-full py-3.5 bg-ink text-white text-xs uppercase tracking-[0.16em] font-semibold hover:bg-earth transition">
+                Proceed to Checkout
+            </button>
+            <div id="checkoutConfirmation" class="hidden mt-3 p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs leading-relaxed">
+                <strong>Order Confirmed!</strong> Thank you for shopping with SOLES &amp; CRAFT. Your order summary has been prepared.
+            </div>
+        </div>
+    </aside>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-5 py-2.5 text-xs tracking-wide shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+        Added to your bag
+    </div>
+
+    <!-- VANILLA JAVASCRIPT -->
+    <script>
+        // Clean inline SVG fallback for any image load failure
+        function handleImgError(img, label) {
+            img.onerror = null;
+            const safeLabel = (label || 'Footwear').replace(/[<>&"']/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#EFECE6"/><path d="M220 350c60-10 110-70 155-95 25-14 52 16 95 28 55 15 110 18 110 52 0 28-22 40-58 40H235c-28 0-36-20-15-25z" fill="#1A1A1A" opacity="0.14"/><text x="400" y="420" font-family="Inter, sans-serif" font-size="22" font-weight="600" fill="#4A4E4D" text-anchor="middle">${safeLabel}</text></svg>`;
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        // ------------------------------------------------------------------
+        // PRODUCT CATALOGUE (12 Iconic Real-World Brands & Models — IND Sizes)
+        // ------------------------------------------------------------------
+        const products = [
+            {
+                id: 1,
+                brand: 'Nike',
+                name: "Air Force 1 '07",
+                category: 'Sneakers',
+                desc: 'Crisp leather upper with classic Nike Air cushioning.',
+                rating: 4.9,
+                reviews: 1240,
+                price: 7495,
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80',
+                colors: ['#FFFFFF', '#1A1A1A', '#8C6D46'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 2,
+                brand: 'Adidas Originals',
+                name: 'Stan Smith',
+                category: 'Sneakers',
+                desc: 'Minimalist smooth leather court icon with perforated 3-Stripes.',
+                rating: 4.8,
+                reviews: 1085,
+                price: 8999,
+                image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80',
+                colors: ['#FFFFFF', '#2E7D32', '#1A1A1A'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 3,
+                brand: 'Nike',
+                name: 'Air Zoom Pegasus 40',
+                category: 'Running',
+                desc: 'Responsive React foam with dual Air Zoom units for daily miles.',
+                rating: 4.8,
+                reviews: 892,
+                price: 11895,
+                image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
+                colors: ['#C0392B', '#1A1A1A', '#4A4E4D'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 4,
+                brand: 'Adidas',
+                name: 'Ultraboost Light',
+                category: 'Running',
+                desc: 'Lightest Boost midsole engineered for endless energy return.',
+                rating: 4.9,
+                reviews: 760,
+                price: 18999,
+                image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80',
+                colors: ['#2C3E50', '#D4E157', '#FFFFFF'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 5,
+                brand: 'Dr. Martens',
+                name: '1460 Smooth',
+                category: 'Boots',
+                desc: 'Iconic 8-eyelet leather boot with air-cushioned sole.',
+                rating: 4.9,
+                reviews: 540,
+                price: 16999,
+                image: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=80',
+                colors: ['#4E3629', '#1A1A1A'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 6,
+                brand: 'Timberland',
+                name: '6-Inch Premium Boot',
+                category: 'Boots',
+                desc: 'Seam-sealed waterproof nubuck leather with rugged lug outsole.',
+                rating: 4.9,
+                reviews: 684,
+                price: 19499,
+                image: 'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80',
+                colors: ['#6B4423', '#2B2B2B'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 7,
+                brand: 'Allen Edmonds',
+                name: 'Park Avenue Oxford',
+                category: 'Formal',
+                desc: 'Handcrafted cap-toe dress shoe with 360° Goodyear welt.',
+                rating: 4.9,
+                reviews: 190,
+                price: 32500,
+                image: 'https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=800&q=80',
+                colors: ['#1A1A1A', '#5C3A21'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 8,
+                brand: 'Clarks',
+                name: 'Tilden Cap Oxford',
+                category: 'Formal',
+                desc: 'Full-grain leather upper with OrthoLite cushioned footbed.',
+                rating: 4.8,
+                reviews: 318,
+                price: 8499,
+                image: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80',
+                colors: ['#3B281E', '#1A1A1A'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 9,
+                brand: 'Gucci',
+                name: 'Horsebit Leather Loafer',
+                category: 'Loafers',
+                desc: 'Supple Italian leather finished with signature Horsebit hardware.',
+                rating: 4.9,
+                reviews: 215,
+                price: 78000,
+                image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80',
+                colors: ['#7A5C3E', '#2C3E50', '#1A1A1A'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 10,
+                brand: 'Cole Haan',
+                name: 'Pinch Penny Loafer',
+                category: 'Loafers',
+                desc: 'Hand-sewn moccasin construction with cushioned insole.',
+                rating: 4.8,
+                reviews: 274,
+                price: 14999,
+                image: 'https://images.unsplash.com/photo-1582897085656-c636d006a246?auto=format&fit=crop&w=800&q=80',
+                colors: ['#6D4C41', '#1A1A1A'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 11,
+                brand: 'Vans',
+                name: 'Old Skool Classic',
+                category: 'Casual',
+                desc: 'Durable suede and canvas with iconic sidestripe.',
+                rating: 4.7,
+                reviews: 945,
+                price: 5999,
+                image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80',
+                colors: ['#E8E3D9', '#1A1A1A', '#556B2F'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            },
+            {
+                id: 12,
+                brand: 'Converse',
+                name: 'Chuck Taylor All Star',
+                category: 'Casual',
+                desc: 'Timeless canvas low-top with classic rubber toe cap.',
+                rating: 4.7,
+                reviews: 1530,
+                price: 4799,
+                image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80',
+                colors: ['#B8A99A', '#4A4E4D', '#FFFFFF'],
+                sizes: ['IND 6', 'IND 7', 'IND 8', 'IND 9', 'IND 10', 'IND 11']
+            }
+        ];
+
+        const categories = ['All', 'Sneakers', 'Running', 'Boots', 'Formal', 'Loafers', 'Casual'];
+
+        // Application State
+        let activeCategory = 'All';
+        let activeSort = 'featured';
+        let cart = [];
+        // Track selected size & color per product card
+        const selections = {};
+        products.forEach(p => {
+            selections[p.id] = { size: p.sizes[0], color: p.colors[0] };
+        });
+
+        // Format currency in INR
+        const formatINR = (amount) => '₹' + amount.toLocaleString('en-IN');
+
+        // ------------------------------------------------------------------
+        // RENDER FILTER BAR
+        // ------------------------------------------------------------------
+        function renderFilters() {
+            const filterBar = document.getElementById('filterBar');
+            filterBar.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button
+                        onclick="setCategory('${cat}')"
+                        class="px-4 py-2 text-xs uppercase tracking-[0.12em] font-medium whitespace-nowrap transition border ${
+                            isActive
+                                ? 'bg-ink text-white border-ink'
+                                : 'bg-white text-muted border-line hover:border-ink hover:text-ink'
+                        }"
+                    >${cat}</button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderFilters();
+            renderProducts();
+            const colSection = document.getElementById('collection');
+            if (event && event.target.closest('footer')) {
+                colSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // RENDER PRODUCT GRID
+        // ------------------------------------------------------------------
+        function renderProducts() {
+            let list = activeCategory === 'All'
+                ? [...products]
+                : products.filter(p => p.category === activeCategory);
+
+            if (activeSort === 'price-asc') {
+                list.sort((a, b) => a.price - b.price);
+            } else if (activeSort === 'price-desc') {
+                list.sort((a, b) => b.price - a.price);
+            }
+
+            document.getElementById('productCount').textContent = `Showing ${list.length} ${list.length === 1 ? 'style' : 'styles'}`;
+
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = list.map(product => {
+                const sel = selections[product.id];
+                return `
+                    <article class="product-card group flex flex-col bg-white border border-line hover:border-stone-400 transition duration-300">
+                        <!-- Image Wrapper -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-sand">
+                            <img
+                                src="${product.image}"
+                                alt="${product.brand} ${product.name}"
+                                loading="lazy"
+                                onerror="handleImgError(this, '${product.brand} ${product.name.replace(/'/g, '')}')"
+                                class="product-img w-full h-full object-cover object-center"
+                            >
+                            <span class="absolute top-3 left-3 bg-white/95 text-ink text-[10px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 border border-line">
+                                ${product.category}
+                            </span>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-5 flex flex-col flex-1">
+                            <!-- Brand Name -->
+                            <p class="text-[10px] uppercase tracking-[0.16em] text-muted font-semibold mb-1">${product.brand}</p>
+                            <!-- Title & Price -->
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="text-sm font-semibold text-ink leading-snug">${product.name}</h3>
+                                <span class="text-sm font-semibold text-ink shrink-0">${formatINR(product.price)}</span>
+                            </div>
+
+                            <!-- 1-Line Description -->
+                            <p class="text-xs text-muted leading-relaxed mb-3">${product.desc}</p>
+
+                            <!-- Star Rating -->
+                            <div class="flex items-center gap-1.5 mb-4 text-[11px] text-muted">
+                                <span class="text-amber-700 tracking-tighter">★★★★★</span>
+                                <span class="font-medium text-ink">${product.rating}</span>
+                                <span>(${product.reviews})</span>
+                            </div>
+
+                            <!-- Color Swatches -->
+                            <div class="flex items-center gap-2 mb-4">
+                                ${product.colors.map(hex => `
+                                    <button
+                                        type="button"
+                                        aria-label="Select color ${hex}"
+                                        onclick="selectColor(${product.id}, '${hex}')"
+                                        class="w-4 h-4 rounded-full border ${sel.color === hex ? 'ring-2 ring-offset-1 ring-ink border-ink' : 'border-stone-300'}"
+                                        style="background-color: ${hex};"
+                                    ></button>
+                                `).join('')}
+                            </div>
+
+                            <!-- Size Selector Pills (Indian Sizes) -->
+                            <div class="mb-5">
+                                <p class="text-[10px] uppercase tracking-[0.12em] text-muted font-medium mb-1.5">Indian Sizes (IND)</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${product.sizes.map(size => `
+                                        <button
+                                            type="button"
+                                            onclick="selectSize(${product.id}, '${size}')"
+                                            class="px-2 py-1 text-[10px] font-medium border transition ${
+                                                sel.size === size
+                                                    ? 'bg-ink text-white border-ink'
+                                                    : 'bg-paper text-muted border-line hover:border-ink hover:text-ink'
+                                            }"
+                                        >${size}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Add to Cart Button -->
+                            <button
+                                type="button"
+                                onclick="addToCart(${product.id})"
+                                class="mt-auto w-full py-2.5 bg-ink text-white text-[11px] uppercase tracking-[0.14em] font-semibold hover:bg-earth transition"
+                            >
+                                Add to Cart
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function selectColor(productId, hex) {
+            selections[productId].color = hex;
+            renderProducts();
+        }
+
+        function selectSize(productId, size) {
+            selections[productId].size = size;
+            renderProducts();
+        }
+
+        // ------------------------------------------------------------------
+        // SHOPPING CART LOGIC
+        // ------------------------------------------------------------------
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const { size, color } = selections[productId];
+            const key = `${productId}-${size}-${color}`;
+
+            const existing = cart.find(item => item.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key,
+                    id: product.id,
+                    brand: product.brand,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size,
+                    color,
+                    qty: 1
+                });
+            }
+
+            document.getElementById('checkoutConfirmation').classList.add('hidden');
+            updateCartUI();
+            showToast(`${product.name} (${size}) added`);
+        }
+
+        function updateQty(key, delta) {
+            const item = cart.find(i => i.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.key !== key);
+            }
+            updateCartUI();
+        }
+
+        function removeItem(key) {
+            cart = cart.filter(i => i.key !== key);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const shipping = subtotal === 0 || subtotal >= 10000 ? 0 : 299;
+            const total = subtotal + shipping;
+
+            document.getElementById('cartBadge').textContent = totalItems;
+            document.getElementById('drawerItemCount').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+            document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+            document.getElementById('cartShipping').textContent = shipping === 0 ? 'Free' : formatINR(shipping);
+            document.getElementById('cartTotal').textContent = formatINR(total);
+
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <svg class="w-10 h-10 text-stone-300 mb-3" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <p class="text-sm font-medium text-ink mb-1">Your bag is empty</p>
+                        <p class="text-xs text-muted max-w-[200px]">Explore our collection to find your next favorite pair.</p>
+                    </div>
+                `;
+                document.getElementById('checkoutBtn').disabled = true;
+                document.getElementById('checkoutBtn').classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                document.getElementById('checkoutBtn').disabled = false;
+                document.getElementById('checkoutBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 pb-5 border-b border-line">
+                        <img src="${item.image}" alt="${item.brand} ${item.name}" onerror="handleImgError(this, '${item.brand}')" class="w-20 h-20 object-cover bg-sand border border-line shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <p class="text-[10px] uppercase tracking-[0.12em] text-muted font-semibold">${item.brand}</p>
+                                    <h4 class="text-xs font-semibold text-ink truncate">${item.name}</h4>
+                                </div>
+                                <button onclick="removeItem('${item.key}')" aria-label="Remove item" class="text-[11px] text-muted hover:text-ink">Remove</button>
+                            </div>
+                            <div class="flex items-center gap-2 mt-1 text-[11px] text-muted">
+                                <span>${item.size}</span>
+                                <span>&middot;</span>
+                                <span class="inline-block w-2.5 h-2.5 rounded-full border border-stone-300" style="background-color:${item.color}"></span>
+                            </div>
+                            <div class="flex items-center justify-between mt-3">
+                                <div class="inline-flex items-center border border-line bg-paper">
+                                    <button onclick="updateQty('${item.key}', -1)" class="px-2.5 py-1 text-xs hover:bg-sand">&minus;</button>
+                                    <span class="px-2.5 py-1 text-xs font-medium">${item.qty}</span>
+                                    <button onclick="updateQty('${item.key}', 1)" class="px-2.5 py-1 text-xs hover:bg-sand">+</button>
+                                </div>
+                                <span class="text-xs font-semibold text-ink">${formatINR(item.price * item.qty)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // DRAWER & EVENT LISTENERS
+        // ------------------------------------------------------------------
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+
+        function openCart() {
+            cartDrawer.classList.remove('translate-x-full');
+            cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartDrawer.classList.add('translate-x-full');
+            cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = '';
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+
+        document.getElementById('openCartBtn').addEventListener('click', openCart);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            activeSort = e.target.value;
+            renderProducts();
+        });
+
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) return;
+            document.getElementById('checkoutConfirmation').classList.remove('hidden');
+            cart = [];
+            updateCartUI();
+        });
+
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            document.getElementById('newsletterMsg').classList.remove('hidden');
+        });
+
+        // Initial render
+        renderFilters();
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
